@@ -1,40 +1,57 @@
-# Welcome to React Router!
+# Aerobook Admin Owner Panel
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Admin and owner dashboard for Aerobook, built with React Router, Vite, TypeScript, and Tailwind CSS.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Requirements
 
-## Features
+- Node.js 20+
+- npm 10+
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Development
 
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Development
-
-Start the development server with HMR:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app runs at `http://localhost:5173` by default.
 
-## Building for Production
+## Environment
+
+Create a local `.env` file from `.env.example`:
+
+```env
+VITE_SUPABASE_URL=https://bncnqdpiefocyzqurlsj.supabase.co
+VITE_SUPABASE_ANON_KEY=your_anon_key_here
+```
+
+Only use the Supabase anon key in this browser app. Do not put a service role key in `.env`.
+
+## Quality Checks
+
+Run all project checks:
+
+```bash
+npm run check
+```
+
+Useful individual commands:
+
+```bash
+npm run typecheck
+npm run lint
+npm run format
+npm run build
+```
+
+## Production
 
 Create a production build:
 
@@ -42,46 +59,19 @@ Create a production build:
 npm run build
 ```
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+Run the built app:
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+npm run start
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+The production server serves the SPA from `build/client` and uses `PORT` when provided.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Docker
 
-### DIY Deployment
+Build and run the container:
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
+```bash
+docker build -t aerobook-admin-owner-panel .
+docker run -p 3000:3000 aerobook-admin-owner-panel
 ```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
